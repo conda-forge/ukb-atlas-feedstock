@@ -1,0 +1,70 @@
+schema_version: 1
+
+context:
+  version: "2.3.0"
+
+package:
+  name: ukb-atlas
+  version: ${{ version }}
+
+source:
+  url: https://github.com/ComputationalPhysiology/ukb-atlas/archive/refs/tags/v{{ version }}.tar.gz
+  sha256: b58c93fec00957772643e137c1d4299e5aeb68590f8d1779e4e2e8590839ebae
+
+
+build:
+  number: 0
+  noarch: python
+  python:
+    entry_points:
+      - "geo=ukb_atlas.cli:app"
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - numpy
+    - python-gmsh
+    - meshio
+    - pyvista
+    - h5py
+    - scipy
+    - cardiac-geometries-core >=2.3
+
+tests:
+  - python:
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+      imports:
+        - ukb
+      pip_check: true
+  - files:
+      source:
+        - tests/
+        - pyproject.toml
+    requirements:
+      run:
+        - pytest
+        - pytest-cov
+    script:
+      content:
+        - geo --help
+        - pytest -vs ${TEST_FILES}
+
+
+about:
+  homepage: https://github.com/ComputationalPhysiology/ukb-atlas
+  summary: Gmsh files for UK Biobank anatomical structures
+  license: MIT
+  license_file: LICENSE
+  documentation: https://computationalphysiology.github.io/ukb-atlas
+  repository: https://github.com/ComputationalPhysiology/ukb-atlas
+
+extra:
+  recipe-maintainers:
+    - finsberg
