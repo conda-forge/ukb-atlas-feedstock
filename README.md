@@ -7,7 +7,7 @@ Home: https://github.com/ComputationalPhysiology/ukb-atlas
 
 Package license: MIT
 
-Summary: Generate meshes from UK Biobank data
+Summary: Gmsh files for UK Biobank anatomical structures
 
 Development: https://github.com/ComputationalPhysiology/ukb-atlas
 
