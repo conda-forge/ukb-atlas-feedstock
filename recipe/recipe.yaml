@@ -18,7 +18,7 @@ build:
   noarch: python
   python:
     entry_points:
-      - "geo=ukb_atlas.cli:app"
+      - "ukb-atlas=ukb.cli:main"
   script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
 
 requirements:
