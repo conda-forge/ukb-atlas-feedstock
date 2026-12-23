@@ -1,6 +1,6 @@
 {% set name = "ukb-atlas" %}
 {% set python_min = "3.12" %}
-{% set version = "2.2.1" %}
+{% set version = "2.4.0" %}
 
 package:
   name: {{ name|lower }}
@@ -8,7 +8,7 @@ package:
 
 source:
   url: https://github.com/ComputationalPhysiology/ukb-atlas/archive/refs/tags/v{{ version }}.tar.gz
-  sha256: 0b4b0bdd5fdc9626c21b758d16ddb0b93122d467e159149649296fd92b3172d1
+  sha256: 49468971c8b73b1fa38f52f38b509de0433b3eff989f5ee0f6356008b739fd43
 
 build:
   number: 0
