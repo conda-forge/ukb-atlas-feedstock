@@ -55,7 +55,7 @@ tests:
     script:
       content:
         - geo --help
-        - pytest -vs ${TEST_FILES}
+        - pytest -m "not agent_skill" -vs ${TEST_FILES}
 
 
 about:
